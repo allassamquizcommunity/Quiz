@@ -1,368 +1,243 @@
-```html
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="as">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALL ASSAM QUIZ COMMUNITY • Knowledge • Competition • Progress</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Google Fonts: Inter, Hind Siliguri, Noto Sans Bengali for crisp Assamese typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            olive: '#898000',
-            mustard: '#B5A522',
-            darkOlive: '#686400',
-            lightBg: '#F3F8F4',
-            darkText: '#183D2D',
-            lightGreen: '#E3F4EB',
-          },
-          fontFamily: {
-            sans: ['Inter', 'Hind Siliguri', 'Noto Sans Bengali', 'sans-serif'],
-            as: ['Hind Siliguri', 'Noto Sans Bengali', 'Inter', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      background-color: #F3F8F4;
-      color: #183D2D;
-      font-family: 'Inter', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
-    }
-    .soft-card {
-      background: #FFFFFF;
-      border-radius: 1rem;
-      box-shadow: 0 4px 20px -2px rgba(24, 61, 45, 0.08), 0 2px 6px -1px rgba(24, 61, 45, 0.04);
-      border: 1px solid rgba(137, 128, 0, 0.14);
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #898000, #686400);
-      color: #FFFFFF;
-      transition: all 0.2s ease;
-    }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #B5A522, #898000);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(137, 128, 0, 0.25);
-    }
-    .btn-secondary {
-      background-color: #E3F4EB;
-      color: #183D2D;
-      border: 1px solid rgba(24, 61, 45, 0.14);
-      transition: all 0.2s ease;
-    }
-    .btn-secondary:hover {
-      background-color: #d2ebdd;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .fade-in {
-      animation: fadeIn 0.22s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* Rich text editor styling */
-    #notes-editor:focus { outline: none; }
-    #notes-editor h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: 0.4rem; }
-    #notes-editor h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; }
-    #notes-editor ul { list-style: disc; padding-left: 1.4rem; margin: 0.4rem 0; }
-    #notes-editor ol { list-style: decimal; padding-left: 1.4rem; margin: 0.4rem 0; }
-    #notes-editor p { margin-bottom: 0.45rem; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#898000">
+  <title>ALL ASSAM QUIZ COMMUNITY</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- GLOBAL STICKY HEADER -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-olive/15 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Brand Logo & Tagline -->
-      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-olive to-darkOlive flex items-center justify-center shadow-sm text-white shrink-0">
-          <i data-lucide="award" class="w-5 h-5"></i>
-        </div>
-        <div class="leading-tight">
-          <div class="text-xs sm:text-sm md:text-base font-extrabold tracking-tight text-darkText">ALL ASSAM QUIZ</div>
-          <div class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-olive" data-i18n="tagline">Knowledge • Competition • Progress</div>
-        </div>
-      </button>
+<header class="site-header">
+  <a class="brand" href="#home">
+    <span class="brand-mark">AA</span>
+    <span>
+      <strong>ALL ASSAM QUIZ COMMUNITY</strong>
+      <small>Knowledge • Competition • Progress</small>
+    </span>
+  </a>
 
-      <!-- Desktop Individual Navigation Panels (No 3-line hamburger hiding them) -->
-      <nav id="desktop-nav" class="hidden xl:flex items-center gap-1.5"></nav>
+  <button class="menu-toggle" id="menuToggle">☰</button>
 
-      <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Search Icon -->
-        <button onclick="openSearchOverlay()" class="p-2 rounded-xl bg-lightBg hover:bg-lightGreen border border-olive/15 text-darkText transition" title="Global Search">
-          <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-        </button>
+  <nav id="mainNav" class="main-nav">
+    <a href="#home">Home</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#events">Events</a>
+    <a href="#community">About Us</a>
+    <a href="#footer">Contact</a>
+  </nav>
 
-        <!-- Notification Bell Popover -->
-        <div class="relative">
-          <button onclick="toggleNotifications()" class="p-2 rounded-xl bg-lightBg hover:bg-lightGreen border border-olive/15 text-darkText transition relative" title="Notifications">
-            <i data-lucide="bell" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-            <span class="w-2 h-2 bg-mustard rounded-full absolute top-1.5 right-1.5 ring-2 ring-white"></span>
-          </button>
-          <div id="notif-popover" class="hidden absolute right-0 mt-2 w-72 sm:w-80 soft-card p-3 z-50">
-            <div class="flex items-center justify-between pb-2 mb-2 border-b border-olive/10">
-              <span class="font-bold text-sm" data-i18n="notifications">Notifications</span>
-              <button onclick="toggleNotifications()" class="text-xs font-semibold text-olive hover:underline">Close</button>
-            </div>
-            <div id="notif-list" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
-          </div>
-        </div>
+  <div class="header-actions">
+    <button class="icon-button" id="searchToggle">⌕</button>
+    <button class="icon-button">♧</button>
+    <span class="wallet">◆ <b id="walletPoints">0</b> pts</span>
+    <button class="login-button" id="loginButton">Login</button>
+    <button class="lang-button" id="langToggle">অসমীয়া</button>
+  </div>
+</header>
 
-        <!-- Always-Visible Point Wallet Balance Badge -->
-        <button id="header-wallet-btn" onclick="handleWalletClick()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-lightGreen border border-olive/25 text-darkText hover:bg-olive/10 transition shrink-0" title="Point Wallet">
-          <i data-lucide="wallet" class="w-4 h-4 text-olive shrink-0"></i>
-          <span class="font-extrabold text-xs sm:text-sm" id="header-wallet-balance">1,250</span>
-          <span class="text-[10px] font-semibold text-darkOlive hidden sm:inline" data-i18n="pts">pts</span>
-        </button>
+<main id="home">
 
-        <!-- EN / অসমীয়া Switcher -->
-        <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-xl bg-mustard/15 border border-mustard/40 text-darkOlive font-bold text-xs hover:bg-mustard/25 transition shrink-0">
-          <span id="lang-label">অসমীয়া</span>
-        </button>
+<section class="profile-strip section-wrap">
+  <div class="profile-photo" id="profilePreview">
+    <span>আপোনাৰ<br>ফটো</span>
+  </div>
+  <div class="profile-copy">
+    <p class="eyebrow">COMMUNITY PROFILE</p>
+    <h2>আপোনাৰ পৰিচয়, আপোনাৰ মঞ্চ</h2>
+    <p>আপোনাৰ প্ৰ'ফাইল ফটো যোগ কৰক আৰু আমাৰ Community-ৰ সৈতে জড়িত হওক।</p>
+    <label class="upload-button" for="profileUpload">ফটো আপলোড কৰক</label>
+    <input id="profileUpload" type="file" accept="image/*" hidden>
+  </div>
+</section>
 
-        <!-- Owner/Admin Drawer Trigger -->
-        <button onclick="openControlDrawer()" class="p-2 rounded-xl bg-darkText text-mustard hover:opacity-90 transition shrink-0" title="Owner / Admin Control Panel">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-        </button>
-
-        <!-- Login / Profile Button -->
-        <div id="header-auth-area"></div>
-      </div>
+<section class="notes-section section-wrap">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR SPACE</p>
+      <h2>Notes Writing Platform</h2>
     </div>
-
-    <!-- Mobile Compact Scrollable Pill Bar -->
-    <div id="mobile-nav" class="xl:hidden border-t border-olive/10 bg-lightBg/95 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-  </header>
-
-  <!-- MAIN APP CONTENT -->
-  <main id="app-main" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7 fade-in"></main>
-
-  <!-- FOOTER (No Founder photo or designation) -->
-  <footer class="bg-darkText text-white mt-12 border-t-4 border-mustard">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      <div>
-        <div class="flex items-center gap-2 mb-3">
-          <div class="w-8 h-8 rounded-lg bg-olive flex items-center justify-center text-white font-extrabold text-xs">AA</div>
-          <span class="font-extrabold tracking-wide text-sm">ALL ASSAM QUIZ COMMUNITY</span>
-        </div>
-        <p class="text-xs text-mustard font-semibold mb-2" data-i18n="tagline">Knowledge • Competition • Progress</p>
-        <p class="text-xs text-lightGreen/75 leading-relaxed">A bilingual educational quiz platform celebrating Assam's history, culture, literature, geography, and current affairs.</p>
-      </div>
-      <div>
-        <h4 class="font-bold text-mustard text-xs uppercase tracking-wider mb-3" data-i18n="quickLinks">Quick Links</h4>
-        <ul class="space-y-2 text-xs text-lightGreen/85">
-          <li><button onclick="navigate('home')" class="hover:text-mustard transition" data-i18n="navHome">Home</button></li>
-          <li><button onclick="navigate('quiz')" class="hover:text-mustard transition" data-i18n="navQuiz">Quiz</button></li>
-          <li><button onclick="navigate('leaderboard')" class="hover:text-mustard transition" data-i18n="navLeaderboard">Leaderboard</button></li>
-          <li><button onclick="navigate('results')" class="hover:text-mustard transition" data-i18n="navResults">Results</button></li>
-          <li><button onclick="navigate('about')" class="hover:text-mustard transition" data-i18n="navAbout">About Us</button></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-bold text-mustard text-xs uppercase tracking-wider mb-3" data-i18n="importantLinks">Important Links</h4>
-        <ul class="space-y-2 text-xs text-lightGreen/85">
-          <li><button onclick="openLegalModal('privacy')" class="hover:text-mustard transition">গোপনীয়তা নীতি (Privacy Policy)</button></li>
-          <li><button onclick="openLegalModal('terms')" class="hover:text-mustard transition">নিয়ম আৰু চৰ্ত (Terms & Conditions)</button></li>
-          <li><button onclick="openLegalModal('cookie')" class="hover:text-mustard transition">কুকি আৰু ডাটা নীতি (Cookie Policy)</button></li>
-          <li><button onclick="openLegalModal('rules')" class="hover:text-mustard transition">কুইজৰ নিয়ম (Quiz & Competition Rules)</button></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-bold text-mustard text-xs uppercase tracking-wider mb-3" data-i18n="socialLinks">Social & Official Channels</h4>
-        <ul class="space-y-2 text-xs text-lightGreen/85">
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-mustard"></span> Official WhatsApp Group</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-mustard"></span> Official WhatsApp Channel</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lightGreen"></span> support@allassamquiz.org</li>
-          <li class="pt-2">
-            <button onclick="openAuthModal('management')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-mustard border border-mustard/30 transition">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              Owner / Admin Portal
-            </button>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="border-t border-white/10 py-4 text-center text-xs text-lightGreen/65 px-4">
-      © 2026 ALL ASSAM QUIZ COMMUNITY. All Rights Reserved. • Virtual points are community rewards and not cash.
-    </div>
-  </footer>
-
-  <!-- GLOBAL SEARCH OVERLAY -->
-  <div id="search-overlay" class="hidden fixed inset-0 z-50 bg-darkText/50 backdrop-blur-sm flex items-start justify-center p-4 pt-16">
-    <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl border border-olive/20 p-5 space-y-4 fade-in">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-darkText font-extrabold">
-          <i data-lucide="search" class="w-5 h-5 text-olive"></i>
-          <span data-i18n="navSearch">Global Search</span>
-        </div>
-        <button onclick="closeSearchOverlay()" class="p-1.5 rounded-lg hover:bg-lightGreen"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <input id="global-search-input" type="text" oninput="renderGlobalSearchResults(this.value)" placeholder="Search quizzes, announcements, leaderboard..." class="w-full px-4 py-3 rounded-xl border border-olive/25 text-sm focus:outline-none focus:ring-2 focus:ring-olive" />
-      <div id="global-search-results" class="max-h-72 overflow-y-auto space-y-2"></div>
-    </div>
+    <span class="section-pill">অসমীয়া + English</span>
   </div>
 
-  <!-- GLOBAL MODAL -->
-  <div id="global-modal" class="hidden fixed inset-0 z-50 bg-darkText/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-olive/20 p-5 sm:p-6 fade-in">
-      <div class="flex items-start justify-between gap-3 mb-4">
-        <h3 id="modal-title" class="text-lg font-extrabold text-darkText"></h3>
-        <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-lightGreen text-darkText"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <div id="modal-body" class="text-sm text-darkText/90 space-y-3"></div>
+  <div class="notes-card">
+    <div class="editor-toolbar">
+      <select id="noteFont">
+        <option value="system-ui">Default</option>
+        <option value="Georgia">Georgia</option>
+        <option value="serif">Serif</option>
+      </select>
+
+      <select id="noteSize">
+        <option value="16px">16</option>
+        <option value="18px">18</option>
+        <option value="22px">22</option>
+        <option value="28px">28</option>
+      </select>
+
+      <button data-command="bold"><b>B</b></button>
+      <button data-command="italic"><i>I</i></button>
+      <button data-command="underline"><u>U</u></button>
+
+      <label class="color-label">
+        Text <input id="textColor" type="color" value="#183d2d">
+      </label>
+
+      <label class="color-label">
+        Background <input id="noteBg" type="color" value="#ffffff">
+      </label>
+
+      <button id="saveNote" class="save-button">Save note</button>
     </div>
+
+    <div id="noteEditor" class="note-editor"
+      contenteditable="true"
+      data-placeholder="ইয়াত আপোনাৰ টোকা লিখক... / Write your notes here...">
+    </div>
+
+    <p class="small-note" id="noteStatus">
+      এই ডিভাইচৰ browser-ত note সংৰক্ষণ হ’ব।
+    </p>
+  </div>
+</section>
+
+<section class="hero section-wrap">
+  <div class="hero-text">
+    <p class="eyebrow light">WELCOME TO OUR COMMUNITY</p>
+    <h1>Let's know Assam,<br>
+      <em>let's take knowledge forward!</em>
+    </h1>
+    <p>অসমৰ ইতিহাস, সংস্কৃতি, সাহিত্য, ভূগোল আৰু সাধাৰণ জ্ঞানৰ ওপৰত এক আকৰ্ষণীয় কুইজ মঞ্চ।</p>
+    <a class="primary-button" href="#quiz">
+      Explore Quiz <span>→</span>
+    </a>
   </div>
 
-  <!-- OWNER / ADMIN CONTROL PANEL DRAWER -->
-  <div id="control-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-darkText/45 backdrop-blur-sm flex justify-end">
-    <div class="bg-white w-full max-w-md h-full shadow-2xl border-l border-olive/20 flex flex-col">
-      <div class="p-4 border-b border-olive/15 flex items-center justify-between bg-darkText text-white">
-        <div class="flex items-center gap-2">
-          <i data-lucide="sliders-horizontal" class="w-5 h-5 text-mustard"></i>
-          <div>
-            <div class="font-extrabold text-sm">Owner / Admin Control Panel</div>
-            <div class="text-[10px] text-lightGreen/80" id="drawer-role-badge">Role: Owner</div>
-          </div>
-        </div>
-        <button onclick="closeControlDrawer()" class="p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <div id="drawer-tabs" class="flex gap-1 p-2 bg-lightBg border-b border-olive/10 overflow-x-auto no-scrollbar"></div>
-      <div id="drawer-body" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs"></div>
-      <div class="p-3 border-t border-olive/15 bg-lightBg flex flex-wrap gap-2 justify-between items-center">
-        <div class="flex gap-1.5">
-          <button onclick="saveDraftState()" class="btn-secondary px-3 py-1.5 rounded-lg text-[11px] font-bold">Save Draft</button>
-          <button onclick="publishState()" class="btn-primary px-3 py-1.5 rounded-lg text-[11px] font-bold">Publish</button>
-        </div>
-        <button onclick="restorePreviousVersion()" class="text-[11px] font-bold text-darkOlive hover:underline">Restore Prev</button>
-      </div>
-    </div>
+  <div class="hero-art">
+    <div class="sun"></div>
+    <div class="book book-one"></div>
+    <div class="book book-two"></div>
+    <div class="art-label">LEARN • PLAY • GROW</div>
+  </div>
+</section>
+
+<section class="announcement section-wrap">
+  <div class="announcement-icon">✦</div>
+  <div>
+    <p class="eyebrow">ANNOUNCEMENT</p>
+    <h2>নতুন কুইজ আৰু প্ৰতিযোগিতাৰ বাবে সাজু হওক!</h2>
+    <p>সকলো নতুন ঘোষণা ইয়াত প্ৰকাশ কৰা হ’ব।</p>
+  </div>
+  <a href="#events" class="text-link">Know More →</a>
+</section>
+
+<section class="welcome section-wrap">
+  <div class="welcome-art">
+    <div class="welcome-circle">নমস্কাৰ!</div>
+    <span class="welcome-spark">✦</span>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-darkText text-white px-4 py-3 rounded-xl shadow-xl border border-mustard/40 text-xs sm:text-sm font-semibold max-w-xs fade-in"></div>
+  <div>
+    <p class="eyebrow">A PLACE TO LEARN</p>
+    <h2>Welcome!</h2>
+    <p>Ready to test your knowledge of Assam? Take a quiz and see your result. নতুন কথা শিকক, নিজৰ জ্ঞান পৰীক্ষা কৰক আৰু আগবাঢ়ি যাওক।</p>
+    <a class="primary-button" href="#quiz">Explore Quiz →</a>
+  </div>
+</section>
 
-  <script>
-    // =========================================================================
-    // STATE & LOCALSTORAGE PERSISTENCE
-    // =========================================================================
-    const STORAGE_KEY = 'aaqc_master_state_v3';
-    const defaultState = {
-      lang: 'en',
-      page: 'home',
-      quizTab: 'practice',
-      liveSubTab: 'live',
-      resultsTab: 'practice',
-      lbTab: 'overall',
-      sliderIndex: 0,
-      autoPlayAnnouncements: true,
-      showEmptyLiveState: false,
-      walletBalance: 1250,
-      session: {
-        loggedIn: false,
-        role: 'owner', // 'guest' | 'user' | 'admin' | 'owner'
-        name: 'Ankur Rajbongshi',
-        email: 'ankur@allassamquiz.org',
-        initials: 'AR'
-      },
-      // Homepage section order & visibility (Owner controlled)
-      homeSections: [
-        { id: 'hero', label: 'Hero Section', visible: true },
-        { id: 'announcements', label: 'Announcement Slider', visible: true },
-        { id: 'welcome', label: 'Welcome Section', visible: true },
-        { id: 'countdown', label: 'Upcoming Events Countdown', visible: true },
-        { id: 'liveQuizzes', label: 'Live Quiz Section', visible: true }
-      ],
-      // Feature ON/OFF toggles
-      features: {
-        practiceQuiz: true,
-        liveQuiz: true,
-        competition: true,
-        paidCompetition: true,
-        leaderboard: true,
-        wallet: true,
-        certificates: true,
-        announcements: true,
-        search: true
-      },
-      // Admin Permission Matrix
-      adminPermissions: {
-        view: true,
-        add: true,
-        edit: true,
-        delete: false,
-        publish: true,
-        approve: false,
-        export: false
-      },
-      // Circular Profile Photo (About Us)
-      profilePhoto: {
-        url: '',
-        zoom: 1,
-        posX: 50,
-        posY: 50,
-        borderStyle: 'olive' // olive | mustard | double
-      },
-      // Notes Editor Settings & Saved Notes
-      notesBg: '#FFFFFF',
-      notesBgImage: '',
-      savedNotes: [
-        {
-          id: 'note-1',
-          title: 'Ahom Dynasty Key Dates (আহোম ৰাজত্বকাল)',
-          html: '<p><b>1228 CE:</b> Chaolung Sukaphaa established the Ahom Kingdom in Assam.</p><p><i>1671 CE:</i> Battle of Saraighat led by <u>Lachit Borphukan</u>.</p>',
-          date: 'Dec 30, 2026'
-        }
-      ],
-      // Founder & Admin Profiles
-      teamProfiles: [
-        { id: 't1', name: 'Ankur Rajbongshi', role: 'Founder & Lead', tag: 'Owner', bio: 'Building a bilingual knowledge hub for learners across Assam.', initials: 'AR' },
-        { id: 't2', name: 'Mousumi Kalita', role: 'Senior Quiz Curator', tag: 'Admin', bio: 'Assamese literature, culture, and live quiz editor.', initials: 'MK' }
-      ],
-      // Announcements
-      announcements: [
-        {
-          id: 'a1',
-          titleEn: 'Mega Bihu Culture & Heritage Quiz 2027',
-          titleAs: 'মেগা বিহু সংস্কৃতি আৰু ঐতিহ্য কুইজ ২০২৭',
-          descEn: 'Register now for the state-level online quiz competition with official winner certificates and leaderboard points.',
-          descAs: 'ৰাজ্যিক পৰ্যায়ৰ অনলাইন কুইজ প্ৰতিযোগিতাত অংশগ্ৰহণ কৰি প্ৰমাণপত্ৰ আৰু পইণ্ট অৰ্জন কৰক।',
-          date: 'Jan 15, 2027',
-          bg: 'from-darkText via-darkOlive to-olive'
-        },
-        {
-          id: 'a2',
-          titleEn: 'Assamese Literature Special Live Series',
-          titleAs: 'অসমীয়া সাহিত্য বিশেষ লাইভ কুইজ শৃংখলা',
-          descEn: 'From Sankardeva & Madhavdeva to modern Jonaki era stalwarts every Sunday at 8 PM.',
-          descAs: 'শংকৰদেৱ-মাধৱদেৱৰ পৰা জোনাকী যুগৰ সাহিত্যিকসকলৰ বিষয়ে প্ৰতি দেওবাৰে নিশা ৮ বজাত লাইভ কুইজ।',
-          date: 'Jan 31, 2027',
-          bg: 'from-olive via-mustard to-darkOlive'
-        }
-      ],
-      // Upcoming Events
-      events: [
-        { id: 'ev1', nameEn: 'Assam History Grand Live Quiz', nameAs: 'অসম ইতিহাস গ্ৰেণ্ড লাইভ কুইজ', startTime: Date.now() + 2 * 86400000 + 4 * 3600000 + 25 * 60000 },
-        { id: 'ev2', nameEn: 'January Paid Mega Competition', nameAs: 'জানুৱাৰী পেইড মেগা প্ৰতিযোগিতা', startTime: Date.now() + 5 * 86400000 + 9 * 3600000 }
-      ],
-      // Quizzes & Question Bank (Assamese / English / Hindi)
-      quizzes: [
-        {
-          id: 'prac-1', type: 'practice', titleEn: 'Assam History & Ahom Era', titleAs: 'অসমৰ ইতিহাস আৰু আহোম যুগ', durationMin: 5, marks: 6, pos: 2, neg: 0.5, participants: 1420,
-          questions: [
-            { en: 'Who was the founder of the Ahom Kingdom in Assam?', as: 'অসমত আহোম ৰাজ্যৰ প্ৰতিষ্ঠাপক কোন আছিল?', hi: 'असम में अहोम साम्राज्य के संस्थापक कौन थे?', optsEn: ['Sukaphaa', 'Rudra Singha', 'Lachit Borphukan', 'Pratap Singha'], optsAs: ['চাওলুং চুকাফা', 'ৰুদ্ৰ সিংহ', 'লাচিত বৰফুকন', 'প্ৰতাপ সিংহ'], correct: 0, expEn: 'Chaolung Sukaphaa founded the Ahom Kingdom in 1228 CE.', expAs: '১২২৮ খ্ৰীষ্টাব্দত চাওলুং চুকাফাই আহোম ৰাজ্য প্ৰতিষ্ঠা কৰিছিল।' },
-            { en: 'In which year was the Battle of Saraighat fought?', as: 'ঐতিহাসিক শৰাইঘাটৰ যুদ্ধ কোন চনত হৈছিল?', hi: 'सरायघाट का युद्ध किस वर्ष हुआ था?', optsEn: ['1662', '1671', '1682', '1658'], optsAs: ['১৬৬২', '১৬৭১', '১৬৮২', '১৬৫৮'], correct: 1, expEn: 'Fought in 1671 under Lach
+<section id="events" class="section-wrap events-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">MARK YOUR CALENDAR</p>
+      <h2>Upcoming Events</h2>
+    </div>
+    <span class="section-pill">Coming soon</span>
+  </div>
+
+  <div class="event-card">
+    <div class="event-date">
+      <strong>01</strong>
+      <span>JAN</span>
+    </div>
+    <div class="event-info">
+      <h3>Community Quiz Events</h3>
+      <p>পৰৱৰ্তী অনুষ্ঠানৰ তাৰিখ আৰু সময় ইয়াত প্ৰকাশ কৰা হ’ব।</p>
+    </div>
+    <span class="event-status">UPCOMING</span>
+  </div>
+</section>
+
+<section id="quiz" class="section-wrap quiz-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
+      <h2>Live Quiz</h2>
+    </div>
+    <span class="live-dot">● LIVE UPDATES</span>
+  </div>
+
+  <div class="quiz-empty">
+    <div class="quiz-symbol">?</div>
+    <h3>এতিয়ালৈ কোনো Live Quiz উপলব্ধ নহয়</h3>
+    <p>নতুন কুইজ প্ৰকাশ হ’লে ইয়াত দেখা যাব।</p>
+  </div>
+</section>
+
+<section id="community" class="section-wrap community-section">
+  <p class="eyebrow">OUR PEOPLE</p>
+  <h2>Founder & Community Team</h2>
+
+  <div class="team-grid">
+    <article class="team-card">
+      <div class="team-avatar">F</div>
+      <h3>Founder</h3>
+      <p>ALL ASSAM QUIZ COMMUNITY</p>
+    </article>
+
+    <article class="team-card">
+      <div class="team-avatar">A</div>
+      <h3>Admin Team</h3>
+      <p>Community Support</p>
+    </article>
+  </div>
+
+  <p class="small-note">
+    প্ৰকৃত নাম, ফটো আৰু পদবী Owner-এ পিছত যোগ কৰিব পাৰিব।
+  </p>
+</section>
+
+</main>
+
+<footer id="footer">
+  <div class="footer-inner">
+    <div>
+      <strong>ALL ASSAM QUIZ COMMUNITY</strong>
+      <p>Knowledge • Competition • Progress</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#events">Events</a>
+      <a href="#community">About Us</a>
+    </div>
+
+    <small>
+      © <span id="year"></span> ALL ASSAM QUIZ COMMUNITY. All rights reserved.
+    </small>
+  </div>
+</footer>
+
+<dialog id="loginDialog" class="login-dialog">
+  <button class="dialog-close" id="closeDialog">×</button>
+  <p class="eyebrow">MEMBER ACCESS</p>
+  <h2>Login / Registration</h2>
+  <p>Login system পৰৱৰ্তী development stage-ত সম্পূৰ্ণ কৰা হ’ব।</p>
+  <button class="primary-button" id="dialogOk">ঠিক আছে</button>
+</dialog>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
