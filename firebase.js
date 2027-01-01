@@ -1,7 +1,9 @@
-// Firebase web app configuration.
-// This file contains the public client configuration supplied for this project.
-// Never add Firebase Admin SDK service-account keys or private credentials here.
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD_PX3h-21E3MNDhnA96zJQA6LhTQudXEE",
@@ -14,3 +16,5 @@ const firebaseConfig = {
 };
 
 export const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
